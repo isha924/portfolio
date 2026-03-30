@@ -1,0 +1,180 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+:root{
+  --bg:#0b0b12;
+  --muted:#aaa;
+  --accent1:#00f7ff;
+  --accent2:#6a00ff;
+}
+
+html,body{
+  height:100%;
+}
+
+body {
+  background: var(--bg);
+  color: #fff;
+  overflow-x: hidden;
+  cursor: none;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* SKIP LINK */
+.skip-link{
+  position: absolute;
+  left: -999px;
+  top: auto;
+  background:#111;
+  color:#fff;
+  padding:8px 12px;
+  z-index:10000;
+}
+.skip-link:focus{
+  left:16px;
+  top:16px;
+  border-radius:6px;
+}
+
+/* CUSTOM CURSOR */
+.cursor {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--accent1);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: transform 0.06s ease, width 0.15s ease, height 0.15s ease;
+  z-index: 9999;
+}
+
+/* LAYOUT HELPERS */
+.container{
+  max-width:1200px;
+  margin:0 auto;
+  padding:0 24px;
+}
+
+/* NAVBAR */
+.navbar{
+  position:fixed;
+  width:100%;
+  top:0;
+  left:0;
+  backdrop-filter: blur(10px);
+  background: rgba(255,255,255,0.03);
+  z-index:999;
+}
+.nav-inner{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  justify-content:space-between;
+  padding:18px 0;
+}
+.logo{font-weight:700;letter-spacing:1px}
+.nav-list{display:flex;gap:22px;align-items:center}
+.nav-link{color:var(--muted);text-decoration:none}
+.nav-link:hover,.nav-link:focus{color:#fff}
+
+.nav-toggle{display:none;background:none;border:0;color:inherit}
+.nav-toggle .hamburger{width:22px;height:2px;background:currentColor;display:block;position:relative}
+.nav-toggle .hamburger::after,.nav-toggle .hamburger::before{content:"";position:absolute;left:0;width:22px;height:2px;background:currentColor}
+.nav-toggle .hamburger::before{top:-7px}
+.nav-toggle .hamburger::after{top:7px}
+
+/* HERO */
+.hero{height:100vh;display:flex;align-items:center;position:relative}
+.hero-inner{text-align:center;padding:120px 0}
+.hero h1{font-size:4rem;background:linear-gradient(90deg,var(--accent1),var(--accent2));-webkit-background-clip:text;color:transparent}
+.hero p{margin:18px 0;color:var(--muted);max-width:720px;margin-left:auto;margin-right:auto}
+.hero-actions{display:flex;gap:14px;justify-content:center;margin-top:18px}
+
+/* Buttons */
+.cta{display:inline-block;padding:12px 28px;border-radius:28px;background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#fff;text-decoration:none}
+.ghost{display:inline-block;padding:12px 28px;border-radius:28px;border:1px solid rgba(255,255,255,0.06);color:var(--muted);text-decoration:none}
+.cta:hover,.ghost:hover{transform:translateY(-4px)}
+
+/* ORBS (PARALLAX FEEL) */
+.orb{position:absolute;width:320px;height:320px;background:radial-gradient(circle,var(--accent2),transparent);filter:blur(100px);top:20%;left:12%;animation:float 8s ease-in-out infinite;pointer-events:none}
+.orb2{left:70%;top:60%;background:radial-gradient(circle,var(--accent1),transparent)}
+
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-40px)}}
+
+/* FEATURES */
+.features{padding:120px 0;text-align:center}
+.section-title{font-size:2.2rem;margin-bottom:44px}
+.cards{display:flex;justify-content:center;gap:24px;flex-wrap:wrap}
+.card{padding:30px;width:280px;border-radius:16px;background:rgba(255,255,255,0.03);backdrop-filter:blur(12px);transition:transform .35s,box-shadow .35s}
+.card:hover{transform:translateY(-12px);box-shadow:0 8px 30px rgba(0,0,0,0.6)}
+
+/* SHOWCASE */
+.showcase{padding:100px 0}
+.showcase-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.showcase-item{height:240px;border-radius:12px;background:linear-gradient(135deg,#1a1a40,#0f3460);transition:transform .35s}
+.showcase-item:hover{transform:scale(1.03)}
+
+/* CTA SECTION */
+.cta-section{padding:80px 0;background:linear-gradient(135deg,var(--accent2),var(--accent1));text-align:center}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(28px) scale(.98);filter:blur(6px);transition:600ms cubic-bezier(.2,.8,.2,1)}
+.reveal.active{opacity:1;transform:none;filter:blur(0)}
+
+/* FOOTER */
+.site-footer{padding:28px 0;text-align:center;color:var(--muted)}
+
+/* Accessibility focus */
+:focus{outline:2px dashed var(--accent1);outline-offset:4px}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hero h1{font-size:2.6rem}
+  .showcase-grid{grid-template-columns:1fr}
+  .cards{flex-direction:column;align-items:center}
+  .nav-toggle{display:block}
+  .nav-list{position:fixed;inset:64px 16px auto 16px;background:rgba(11,11,18,0.98);backdrop-filter:blur(12px);flex-direction:column;padding:18px;border-radius:12px;display:none}
+  .nav-list.open{display:flex}
+}
+
+/* Hide cursor for coarse pointers (touch) */
+@media (pointer: coarse){
+  .cursor{display:none}
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce){
+  .orb, .orb2, .reveal{animation:none;transition:none}
+}
+
+/* Small UI refinements */
+html{scroll-behavior:smooth}
+
+/* showcase: subtle image overlay and label */
+.showcase-item{position:relative;overflow:hidden}
+.showcase-item::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.08),rgba(0,0,0,0.28));pointer-events:none}
+.showcase-item::after{content:"Project";position:absolute;left:16px;bottom:14px;color:rgba(255,255,255,0.85);font-weight:600;font-size:0.9rem}
+
+/* Ghost button refinement */
+.ghost{background:transparent;border:1px solid rgba(255,255,255,0.08);color:var(--muted)}
+.ghost:hover{box-shadow:0 6px 20px rgba(0,0,0,0.6);transform:translateY(-6px)}
+
+/* active nav link */
+.nav-link.active{color:var(--accent1);font-weight:600}
+
+/* reveal delay utility (use data-delay="100") */
+.reveal[data-delay]{transition-delay:0ms}
+.reveal[data-delay="100"]{transition-delay:100ms}
+.reveal[data-delay="200"]{transition-delay:200ms}
+.reveal[data-delay="300"]{transition-delay:300ms}
+
+/* make interactive elements slightly reduce cursor size when hovered */
+.nav-link:hover ~ .cursor, .cta:hover ~ .cursor, .ghost:hover ~ .cursor{transform:translate(-50%,-50%) scale(0.7)}

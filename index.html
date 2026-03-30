@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="NXSTUDIO — immersive UI/UX, web development and motion design.">
+  <title>NXSTUDIO — Design That Feels Alive</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:;base64,iVBORw0KGgo="> 
+</head>
+
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="cursor" aria-hidden="true"></div>
+
+<header class="navbar" role="banner">
+  <div class="container nav-inner">
+    <div class="logo" aria-hidden="true">NXSTUDIO</div>
+    <button class="nav-toggle" aria-controls="primary-nav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="hamburger"></span>
+    </button>
+    <nav id="primary-nav" role="navigation" aria-label="Primary" class="nav-list">
+      <a href="#" class="nav-link">Home</a>
+      <a href="#features" class="nav-link">Features</a>
+      <a href="#work" class="nav-link">Work</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-inner">
+      <h1 id="hero-title" class="reveal">Design That Feels Alive</h1>
+      <p class="reveal">We create immersive, high-end digital experiences that delight and convert.</p>
+      <div class="hero-actions reveal">
+        <a class="cta" href="#contact">Start Project</a>
+        <a class="ghost" href="#work">View Work</a>
+      </div>
+    </div>
+    <div class="orb" aria-hidden="true"></div>
+    <div class="orb orb2" aria-hidden="true"></div>
+  </section>
+
+  <section id="features" class="features" aria-labelledby="features-title">
+    <div class="container">
+      <h2 id="features-title" class="section-title reveal">What We Do</h2>
+      <div class="cards">
+        <article class="card reveal" aria-labelledby="c1">
+          <h3 id="c1">UI/UX Design</h3>
+          <p>Elegant interfaces with user-first thinking.</p>
+        </article>
+
+        <article class="card reveal" aria-labelledby="c2">
+          <h3 id="c2">Web Development</h3>
+          <p>High-performance modern web apps.</p>
+        </article>
+
+        <article class="card reveal" aria-labelledby="c3">
+          <h3 id="c3">Motion Design</h3>
+          <p>Smooth and engaging animations.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" class="showcase" aria-labelledby="work-title">
+    <div class="container">
+      <h2 id="work-title" class="section-title reveal">Selected Work</h2>
+      <div class="showcase-grid">
+        <div class="showcase-item reveal" role="img" aria-label="Project 1"></div>
+        <div class="showcase-item reveal" role="img" aria-label="Project 2"></div>
+        <div class="showcase-item reveal" role="img" aria-label="Project 3"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="cta-section" aria-labelledby="contact-title">
+    <div class="container">
+      <h2 id="contact-title" class="reveal">Let’s build something unforgettable</h2>
+      <p class="reveal">Available for freelance and full-time opportunities.</p>
+      <a class="cta reveal" href="mailto:hello@nxstudio.example">Contact Me</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" role="contentinfo">
+  <div class="container">
+    <p>© <span id="year"></span> NXSTUDIO — Crafted with care.</p>
+  </div>
+</footer>
+
+<script src="script.js" defer></script>
+
+</body>
+</html>
